@@ -1,0 +1,1316 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SGR-Edu · Reserva de Equipamentos e Laboratório</title>
+<meta name="description" content="Consulte a disponibilidade, reserve equipamentos e o Laboratório Térreo, e emita comprovantes no Sistema de Gestão de Recursos Educacionais do IEEP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json" id="organizacao-jsonld">
+{"@context":"https://schema.org","@type":"Organization","name":"SGR-Edu","url":"/","logo":"img/logo.png"}
+</script>
+<script>
+try{
+  (function(){
+    var b=document.getElementById("organizacao-jsonld"),d=JSON.parse(b.textContent);
+    var logo="img/logo.png";
+    d.url=new URL(".",location.href).href;
+    d.logo=new URL(logo,location.href).href;
+    b.textContent=JSON.stringify(d);
+  })();
+}catch(e){}
+</script>
+<style>
+:root{
+  --bg:#f1f5f9;
+  --surface:#ffffff;
+  --soft:#f8fafc;
+  --ink:#0f172a;
+  --muted:#475569;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --brand:#0f4c81;
+  --brand-hover:#0a355c;
+  --brand-light:#eff6ff;
+  --brand-ring:#3b82f6;
+  --accent:#0284c7;
+  --ok:#047857;
+  --ok-bg:#ecfdf5;
+  --ok-border:#a7f3d0;
+  --warn:#b45309;
+  --warn-bg:#fffbeb;
+  --warn-border:#fde68a;
+  --danger:#b91c1c;
+  --danger-bg:#fef2f2;
+  --danger-border:#fecaca;
+  --dev:#6d28d9;
+  --dev-bg:#f5f3ff;
+  --dev-border:#ddd6fe;
+  --radius:14px;
+  --radius-sm:10px;
+  --shadow:0 1px 3px rgba(15,23,42,.06), 0 10px 24px -12px rgba(15,23,42,.12);
+  --shadow-lg:0 20px 40px -15px rgba(15,23,42,.22);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  font-size:15px;
+  line-height:1.5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top right,#e0f2fe 0%,transparent 42%),var(--bg);min-height:100dvh}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1{font-size:28px;line-height:1.18;font-weight:800;letter-spacing:-.02em}
+h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:14px;font-weight:700}
+.title{margin-bottom:22px}
+.title h2,#authTitulo{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14.5px;margin-top:6px}
+.hint{color:var(--muted);font-size:12.5px;margin-top:5px}
+
+/* Topbar */
+.topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.top{max-width:1240px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:54px;height:46px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line);padding:2px}
+.brand strong,.brand small{display:block;line-height:1.2}
+.brand strong{font-size:16px;font-weight:800;letter-spacing:.02em;color:var(--brand)}
+.brand small{color:var(--muted);font-size:12px;font-weight:500}
+.top .actions:last-child{margin-left:auto}
+.adminbar{background:linear-gradient(90deg,#0f172a,#1e293b);color:#fff;border-bottom-color:#334155}
+.adminbar .brand strong{color:#fff}
+.adminbar .brand small,.adminbar .tab{color:#cbd5e1}
+.adminbar .tab:hover,.adminbar .tab[aria-current]{background:#334155;color:#fff}
+
+.page{max-width:1240px;margin:auto;padding:28px 22px 72px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);min-width:0}
+.card+.card{margin-top:16px}
+.section-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--brand);background:var(--brand-light);border:1px solid #bfdbfe;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+
+/* Forms */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
+.field{margin-bottom:16px}
+label,legend{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.035em;margin-bottom:6px}
+input:not([type=radio]):not([type=checkbox]),select,textarea{
+  width:100%;min-height:44px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);
+  padding:9px 12px;font:inherit;color:var(--ink);background:#fff;transition:border-color .15s,box-shadow .15s;
+}
+input:not([type=radio]):not([type=checkbox]):focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--brand-ring);box-shadow:0 0 0 3px rgba(59,130,246,.18);
+}
+textarea{resize:vertical}
+fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
+button,a{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.58}
+:focus-visible{outline:2px solid var(--brand-ring);outline-offset:2px}
+
+.btn,.tab{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;
+  border:1px solid transparent;border-radius:var(--radius-sm);background:var(--brand);color:#fff;
+  padding:0 16px;font-weight:600;font-size:14px;text-decoration:none;transition:all .15s ease;
+}
+.btn:hover:not(:disabled){background:var(--brand-hover);transform:translateY(-1px)}
+.btn.ok-btn{background:var(--ok)}
+.btn.ok-btn:hover:not(:disabled){background:#065f46}
+.btn.danger-btn{background:#fff;color:var(--danger);border-color:var(--danger-border)}
+.btn.danger-btn:hover:not(:disabled){background:var(--danger-bg)}
+.ghost{background:#fff;color:var(--ink);border-color:var(--line-strong)}
+.ghost:hover:not(:disabled){background:var(--soft);color:var(--ink)}
+.sm{min-height:34px;padding:0 11px;font-size:12.5px;border-radius:8px}
+.tab{background:none;color:var(--muted);border-radius:99px;min-height:38px;padding:0 14px}
+.tab:hover,.tab[aria-current]{background:var(--brand-light);color:var(--brand);font-weight:700}
+.actions,.tabs,.pw{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pw{flex-wrap:nowrap}.pw input{min-width:0}
+.link{border:0;background:none;padding:4px 0;color:var(--brand);text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:600}
+.full{width:100%}
+
+/* Messages & Pills */
+.msg{margin:12px 0;padding:11px 14px;border-radius:var(--radius-sm);background:var(--brand-light);color:var(--brand);border:1px solid #bfdbfe;font-size:13.5px;font-weight:500}
+.msg.error{background:var(--danger-bg);color:var(--danger);border-color:var(--danger-border)}
+.msg.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-border)}
+.msg.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-border)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:700;background:var(--brand-light);color:var(--brand);border:1px solid #bfdbfe;overflow-wrap:anywhere}
+.pill.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-border)}
+.pill.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-border)}
+.pill.danger{background:var(--danger-bg);color:var(--danger);border-color:var(--danger-border)}
+.pill.dev{background:var(--dev-bg);color:var(--dev);border-color:var(--dev-border)}
+.empty{border:1px dashed var(--line-strong);border-radius:var(--radius-sm);background:var(--soft);padding:18px;color:var(--muted);text-align:center;font-size:14px}
+
+/* Professor lookup card */
+.prof-card{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok);border-radius:var(--radius-sm);padding:12px 14px;margin-top:8px;flex-wrap:wrap}
+.prof-card .prof-meta{display:flex;align-items:center;gap:10px}
+.prof-avatar{width:38px;height:38px;border-radius:99px;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.prof-avatar.blue{background:var(--brand)}
+.prof-card strong{display:block;font-size:14px;color:var(--ink)}
+.prof-card small{color:var(--ok);font-weight:600;font-size:12px}
+
+/* Multi-select items */
+.items-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:12px}
+.item{
+  display:flex;gap:11px;align-items:flex-start;position:relative;border:1.5px solid var(--line);
+  border-radius:12px;padding:12px;text-transform:none;letter-spacing:0;color:var(--ink);
+  margin:0;cursor:pointer;background:#fff;transition:all .15s ease;
+}
+.item:hover:not(:has(:disabled)){border-color:var(--brand-ring);background:#f8fbff}
+.item:has(:checked){background:var(--brand-light);border-color:var(--brand);box-shadow:0 0 0 2px rgba(15,76,129,.12)}
+.item:has(:disabled){background:var(--soft);cursor:not-allowed;border-style:dashed;opacity:.78}
+.item input[type=checkbox]{width:18px;height:18px;accent-color:var(--brand);margin:2px 0 0;flex:none;cursor:pointer}
+.item:has(:disabled) input[type=checkbox]{cursor:not-allowed}
+.info{min-width:0;overflow-wrap:anywhere;flex:1}
+.info span{display:block}
+.info strong{font-size:14px;line-height:1.3;display:block;margin-bottom:2px}
+.meta{font-size:12.5px;font-weight:400;color:var(--muted)}
+.thumb{display:inline-grid;place-items:center;width:54px;height:54px;flex:none;overflow:hidden;border:1px solid var(--line);border-radius:10px;color:var(--brand);background:var(--brand-light);font-weight:800;font-size:13px}
+.thumb img{height:100%;width:100%;object-fit:cover}
+.thumb.small{width:42px;height:42px}
+.selected-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:var(--radius-sm);background:var(--brand-light);border:1px solid #bfdbfe;margin-bottom:14px;font-size:13.5px;color:var(--brand);font-weight:600;flex-wrap:wrap}
+
+/* Lab schedule grid */
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
+.lab-day{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--soft)}
+.lab-day strong{display:block;font-size:13.5px;margin-bottom:8px;color:var(--ink)}
+.lab-slot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:8px;font-size:12px;font-weight:600;margin-top:6px;border:1px solid var(--line);background:#fff}
+.lab-slot.dev{background:var(--dev-bg);color:var(--dev);border-color:var(--dev-border)}
+.lab-slot.livre{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-border)}
+
+/* Sidebar rules & turn badges */
+.rules{padding-left:18px;margin:10px 0 0;color:var(--muted);font-size:13.5px}
+.rules li+li{margin-top:8px}
+.turn-box{display:grid;gap:8px;margin-top:12px}
+.turn-row{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border-radius:9px;background:var(--soft);border:1px solid var(--line);font-size:13px}
+.turn-row strong{color:var(--brand)}
+
+/* Entries & Tables */
+.row{display:flex;align-items:center;gap:11px}
+.entry{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px;padding:15px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.group{margin:24px 0 10px;color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:14px;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:600px;font-size:13.5px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:var(--soft);color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#f8fafc}
+caption{text-align:left;padding:9px 13px;color:var(--muted);font-size:12.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin:16px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.stat b{display:block;font-size:26px;font-weight:800;color:var(--brand);line-height:1.1}
+.stat span{color:var(--muted);font-size:12px;font-weight:600}
+
+/* Teacher directory cards in Admin */
+.prof-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin-top:16px}
+.prof-tile{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.prof-tile-head{display:flex;align-items:center;gap:11px}
+.prof-tile-head strong{display:block;font-size:14.5px;color:var(--ink)}
+.prof-tile-head .meta{font-size:12px}
+.prof-tile-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+/* Auth Gate */
+.gate{min-height:100dvh;display:grid;place-items:center;padding:22px}
+.gate .card{width:min(100%,440px);padding:28px;box-shadow:var(--shadow-lg)}
+.gate .brand{margin-bottom:20px}
+.gate form{margin-top:18px}
+
+/* Dialog / Receipt */
+dialog{width:min(680px,calc(100% - 28px));max-height:92dvh;border:0;border-radius:16px;padding:22px;color:var(--ink);box-shadow:var(--shadow-lg)}
+dialog::backdrop{background:rgba(15,23,42,.62);backdrop-filter:blur(3px)}
+.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.receipt{border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;margin-bottom:16px;background:#fff}
+.rhead{padding:18px 20px;background:linear-gradient(135deg,#0f4c81 0%,#0284c7 100%);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.rhead small{color:#e0f2fe;font-size:11.5px;letter-spacing:.04em}
+.rhead strong{color:#fff;font-size:18px}
+.rhead .proto-badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);padding:6px 12px;border-radius:10px;text-align:right}
+.rhead .proto-badge b{font-size:15px;letter-spacing:.04em}
+.rbody{padding:18px 20px}
+.rsection{margin-bottom:14px}
+.rsection h3{color:var(--brand);font-size:12px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:8px}
+.rbody dl{display:grid;grid-template-columns:minmax(100px,145px) 1fr;gap:6px 10px;margin:0}
+.rbody dt{font-size:12.5px;color:var(--muted);font-weight:600}
+.rbody dd{margin:0;font-size:13.5px;font-weight:500;overflow-wrap:anywhere}
+.r-items-list{display:grid;gap:6px;margin-top:4px}
+.r-item-chip{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:var(--soft);border:1px solid var(--line);font-size:13px}
+.r-item-chip strong{color:var(--ink)}
+.r-item-chip span{color:var(--muted);font-size:12px}
+
+#toast{position:fixed;z-index:50;bottom:22px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 28px);padding:11px 18px;border-radius:10px;background:#0f172a;color:#fff;box-shadow:var(--shadow-lg);font-size:13.5px;font-weight:600}
+#toast.error{background:#991b1b}
+
+@media(max-width:960px){.cols{grid-template-columns:1fr}}
+@media(max-width:640px){.grid,.grid-3{grid-template-columns:1fr}.page{padding:18px 14px 56px}.top{padding:9px 14px;gap:8px}.top .actions:last-child{margin-left:0}.card{padding:16px}.tabs{order:3;width:100%}}
+</style>
+</head>
+<body>
+<header id="publicBar" class="topbar">
+  <div class="top">
+    <div class="brand">
+      <img src="img/logo.png" alt="Logo do SGR-Edu" width="54" height="46">
+      <div><strong>SGR-Edu</strong><small>IEEP · Gestão de Recursos</small></div>
+    </div>
+    <nav class="tabs" aria-label="Navegação do site">
+      <button class="tab" data-pview="reservar" aria-current="page">Reservar</button>
+      <button class="tab" data-pview="agenda">Quem está com o quê</button>
+      <button class="tab" data-pview="lab">Lab. Térreo</button>
+      <button class="tab" data-pview="consulta">Comprovante</button>
+    </nav>
+    <div class="actions">
+      <button class="btn ghost sm" id="btnAcessoSetor">Acesso do setor</button>
+    </div>
+  </div>
+</header>
+
+<main class="page" id="screenPublic">
+  <div id="pubErro" class="msg error" role="alert" hidden>
+    <span id="pubErroTxt"></span>
+    <button class="btn ghost sm" id="btnPubRecarregar">Tentar novamente</button>
+  </div>
+
+  <!-- RESERVAR -->
+  <section id="pview-reservar">
+    <div class="title">
+      <span class="section-badge">Reserva rápida · sem senha</span>
+      <h1>Reservar equipamentos ou laboratório</h1>
+      <p class="sub">Busque seu cadastro pelo nome ou matrícula, escolha a data, o turno e selecione um ou mais itens disponíveis.</p>
+    </div>
+    <div class="cols">
+      <form id="formReserva" class="card">
+        <div class="grid">
+          <div class="field">
+            <label for="profMatricula">Matrícula (busca rápida)</label>
+            <input id="profMatricula" list="profMatRoster" autocomplete="off" maxlength="40" placeholder="Digite sua matrícula">
+            <datalist id="profMatRoster"></datalist>
+          </div>
+          <div class="field">
+            <label for="profNome">Professor(a)</label>
+            <input id="profNome" list="profRoster" required minlength="3" maxlength="120" autocomplete="off" placeholder="Digite seu nome completo">
+            <datalist id="profRoster"></datalist>
+          </div>
+        </div>
+        <p id="profHint" class="hint" style="margin-top:-8px;margin-bottom:10px">Digite sua matrícula ou selecione seu nome na lista para carregar seus dados automaticamente.</p>
+        <div id="profChip" hidden></div>
+
+        <div class="grid" style="margin-top:14px">
+          <div class="field">
+            <label for="dataUso">Data de uso</label>
+            <input type="date" id="dataUso" required>
+          </div>
+          <div class="field">
+            <label for="turno">Turno</label>
+            <select id="turno">
+              <option value="tarde">Tarde (14:20 – 18:30)</option>
+              <option value="noite">Noite (19:00 – 22:40)</option>
+              <option value="ambos">Tarde e Noite (14:20 – 22:40)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="horaInicio">Horário de início</label>
+            <input type="time" id="horaInicio" required>
+          </div>
+          <div class="field">
+            <label for="horaFim">Horário de término</label>
+            <input type="time" id="horaFim" required>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="destino">Local de uso</label>
+            <input id="destino" required minlength="2" maxlength="160" placeholder="Ex.: Lab. Térreo, Sala 14, Auditório">
+          </div>
+          <div class="field">
+            <label for="finalidade">Finalidade da atividade (opcional)</label>
+            <input id="finalidade" maxlength="240" placeholder="Ex.: Aula prática, apresentação">
+          </div>
+        </div>
+
+        <div id="labAviso" class="msg warn" hidden></div>
+
+        <fieldset style="margin-top:8px">
+          <div class="items-header">
+            <legend style="margin:0">Equipamentos / Laboratórios disponíveis</legend>
+            <button type="button" class="btn ghost sm" id="btnLimparSel">Limpar seleção</button>
+          </div>
+          <div id="selectedBar" class="selected-bar" hidden>
+            <span id="selectedCount">0 item(ns) selecionado(s)</span>
+            <small style="font-weight:500">Todos entrarão no mesmo comprovante</small>
+          </div>
+          <div id="itensList" class="items"><p class="empty">Carregando equipamentos…</p></div>
+        </fieldset>
+
+        <p id="formReservaMsg" class="msg" role="status" hidden></p>
+        <button id="btnReservar" class="btn full" disabled>Confirmar reserva</button>
+      </form>
+
+      <aside class="card">
+        <h2>Horários por turno</h2>
+        <div class="turn-box">
+          <div class="turn-row"><span>Tarde</span><strong>14:20 às 18:30</strong></div>
+          <div class="turn-row"><span>Noite</span><strong>19:00 às 22:40</strong></div>
+          <div class="turn-row"><span>Tarde e Noite</span><strong>14:20 às 22:40</strong></div>
+        </div>
+        <h2 style="margin-top:20px">Como funciona</h2>
+        <ul class="rules">
+          <li>As reservas são vinculadas ao <strong>turno</strong> e ao <strong>horário informado</strong>.</li>
+          <li>Se alguém reservar das <strong>14:20 às 16:00</strong>, após às 16:00 o item volta a ficar livre no turno da tarde.</li>
+          <li>Você pode selecionar <strong>mais de um equipamento</strong> na mesma reserva e receber um único comprovante.</li>
+          <li>Se não for usar ou finalizar antes, use o botão <strong>Devolver / Liberar</strong> na aba “Quem está com o quê”.</li>
+          <li>O Laboratório Térreo possui dias fixos do <strong>Curso de Desenvolvimento</strong> definidos pelo setor.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- AGENDA / QUEM ESTÁ COM O QUÊ -->
+  <section id="pview-agenda" hidden>
+    <div class="title">
+      <h2>Quem está com o quê</h2>
+      <p class="sub">Acompanhe as reservas ativas e devolva um equipamento ou laboratório caso não vá utilizá-lo.</p>
+    </div>
+    <div id="agendaLista"><p class="empty">Carregando a agenda…</p></div>
+  </section>
+
+  <!-- DISPONIBILIDADE LAB TÉRREO -->
+  <section id="pview-lab" hidden>
+    <div class="title">
+      <h2>Disponibilidade do Laboratório Térreo</h2>
+      <p class="sub">Grade semanal configurada pelo setor entre o Curso de Desenvolvimento e o uso comum.</p>
+    </div>
+    <div class="card">
+      <div class="actions" style="margin-bottom:10px">
+        <span class="pill dev">Curso de Desenvolvimento</span>
+        <span class="pill ok">Livre para uso comum</span>
+      </div>
+      <div id="labPublicGrid" class="lab-grid"></div>
+    </div>
+  </section>
+
+  <!-- CONSULTA COMPROVANTE -->
+  <section id="pview-consulta" hidden>
+    <div class="title">
+      <h2>Consultar comprovante</h2>
+      <p class="sub">Informe o protocolo recebido na reserva para visualizar, baixar ou devolver.</p>
+    </div>
+    <form id="formConsulta" class="card" style="max-width:520px">
+      <div class="field">
+        <label for="protocoloBusca">Protocolo</label>
+        <input id="protocoloBusca" required minlength="4" maxlength="40" placeholder="SGR-000000-XXXXXX">
+      </div>
+      <p id="consultaMsg" class="msg" role="status" hidden></p>
+      <button class="btn" id="btnConsultar">Abrir comprovante</button>
+    </form>
+  </section>
+</main>
+
+<!-- AUTH GATE -->
+<main class="gate" id="screenAuth" hidden>
+  <div class="card">
+    <div class="brand">
+      <img src="img/logo.png" alt="Logo do SGR-Edu" width="54" height="46">
+      <div><strong>SGR-Edu</strong><small>Área do setor responsável</small></div>
+    </div>
+    <h2 id="authTitulo">Acesso do setor</h2>
+    <p class="sub" id="authSub">Entre com a senha do setor.</p>
+    <form id="formLogin" hidden>
+      <div class="field"><label for="senhaLogin">Senha do setor</label><div class="pw"><input type="password" id="senhaLogin" autocomplete="current-password" required maxlength="512"><button class="btn ghost sm" type="button" data-revelar="senhaLogin" aria-pressed="false">Mostrar</button></div></div>
+      <button class="btn full" id="btnEntrar">Entrar</button>
+    </form>
+    <form id="formCriarSenha" hidden>
+      <div class="field"><label for="senhaNova1">Crie a senha do setor</label><div class="pw"><input type="password" id="senhaNova1" autocomplete="new-password" required minlength="8" maxlength="512"><button class="btn ghost sm" type="button" data-revelar="senhaNova1" aria-pressed="false">Mostrar</button></div></div>
+      <div class="field"><label for="senhaNova2">Repita a senha</label><input type="password" id="senhaNova2" autocomplete="new-password" required minlength="8" maxlength="512"></div>
+      <button class="btn full" id="btnCriarSenha">Salvar senha e entrar</button>
+    </form>
+    <button class="link" id="btnEsqueciSenha" type="button" hidden>Esqueci a senha</button>
+    <form id="formEmail" hidden>
+      <div class="field"><label for="emailDono">E-mail do proprietário</label><input type="email" id="emailDono" autocomplete="email" required maxlength="254"></div>
+      <button class="btn full" id="btnEnviarCodigo">Enviar código por e-mail</button>
+    </form>
+    <form id="formCodigo" hidden>
+      <div class="field"><label for="codigoDono">Código recebido por e-mail</label><input id="codigoDono" inputmode="numeric" autocomplete="one-time-code" required maxlength="16" spellcheck="false"></div>
+      <button class="btn full" id="btnVerificarCodigo">Verificar código</button>
+      <button class="link" id="btnOutroEmail" type="button">Usar outro e-mail</button>
+    </form>
+    <form id="formRedefinir" hidden>
+      <div class="field"><label for="senhaReset1">Nova senha do setor</label><div class="pw"><input type="password" id="senhaReset1" autocomplete="new-password" required minlength="8" maxlength="512"><button class="btn ghost sm" type="button" data-revelar="senhaReset1" aria-pressed="false">Mostrar</button></div><p class="hint">Use pelo menos 8 caracteres.</p></div>
+      <div class="field"><label for="senhaReset2">Repita a nova senha</label><input type="password" id="senhaReset2" autocomplete="new-password" required minlength="8" maxlength="512"></div>
+      <button class="btn full" id="btnRedefinir">Salvar nova senha</button>
+    </form>
+    <p id="authMsg" class="msg" role="status" aria-live="polite" hidden></p>
+    <div class="actions" style="margin-top:12px">
+      <button class="link" id="btnVoltarLogin" type="button" hidden>Voltar ao login</button>
+      <button class="link" id="btnVoltarSite" type="button">Voltar ao site do professor</button>
+    </div>
+  </div>
+</main>
+
+<!-- ADMIN -->
+<header id="adminBar" class="topbar adminbar" hidden>
+  <div class="top">
+    <div class="brand">
+      <img src="img/logo.png" alt="Logo do SGR-Edu" width="54" height="46">
+      <div><strong>SGR-Edu</strong><small>Painel do setor</small></div>
+    </div>
+    <nav class="tabs" aria-label="Seções do painel">
+      <button class="tab" data-aview="reservas" aria-current="page">Reservas</button>
+      <button class="tab" data-aview="itens">Equipamentos</button>
+      <button class="tab" data-aview="professores">Professores</button>
+      <button class="tab" data-aview="lab">Lab. Térreo</button>
+      <button class="tab" data-aview="relatorios">Relatórios</button>
+    </nav>
+    <div class="actions">
+      <button class="btn ghost sm" id="btnAbrirSenha">Senha</button>
+      <button class="btn ghost sm" id="btnVerSite">Ver site</button>
+      <button class="btn ghost sm" id="btnSairAdmin">Sair</button>
+    </div>
+  </div>
+</header>
+
+<main class="page" id="screenAdmin" hidden>
+  <div id="adminErro" class="msg error" role="alert" hidden>
+    <span id="adminErroTxt"></span>
+    <button class="btn ghost sm" id="btnAdminRecarregar">Tentar novamente</button>
+  </div>
+
+  <!-- ADMIN RESERVAS -->
+  <section id="aview-reservas">
+    <div class="title"><h2>Reservas</h2><p class="sub">Registre a retirada, a devolução ou o cancelamento de reservas.</p></div>
+    <div class="card">
+      <div class="grid">
+        <div class="field"><label for="filtroStatus">Filtrar situação</label><select id="filtroStatus"><option value="">Todas</option><option value="reservada">Reservadas</option><option value="em_uso">Em uso</option><option value="devolvida">Devolvidas</option><option value="cancelada">Canceladas</option></select></div>
+        <div class="field"><label for="filtroBusca">Buscar por professor, matrícula ou equipamento</label><input id="filtroBusca" placeholder="Digite parte do nome ou matrícula"></div>
+      </div>
+      <div id="tabelaReservas"></div>
+    </div>
+  </section>
+
+  <!-- ADMIN EQUIPAMENTOS -->
+  <section id="aview-itens" hidden>
+    <div class="title"><h2>Equipamentos e Laboratórios</h2><p class="sub">Cadastre ou edite equipamentos e laboratórios disponíveis para reserva.</p></div>
+    <div class="card">
+      <h2 id="tituloFormItem">Novo equipamento</h2>
+      <form id="formItem" style="margin-top:14px">
+        <div class="grid">
+          <div class="field"><label for="iNome">Nome do equipamento</label><input id="iNome" required minlength="2" maxlength="120"></div>
+          <div class="field"><label for="iTipo">Tipo</label><select id="iTipo" required></select></div>
+          <div class="field"><label for="iPatrimonio">Nº de patrimônio (opcional)</label><input id="iPatrimonio" maxlength="60"></div>
+          <div class="field"><label for="iStatus">Situação</label><select id="iStatus"><option value="ativo">Ativo</option><option value="manutencao">Em manutenção</option><option value="inativo">Inativo</option></select></div>
+        </div>
+        <div class="field"><label for="iDescricao">Descrição (opcional)</label><input id="iDescricao" maxlength="240"></div>
+        <div class="field"><label for="iImagem">Foto do equipamento (opcional)</label><input type="url" id="iImagem" maxlength="500" placeholder="https://…"></div>
+        <p id="formItemMsg" class="msg" role="status" hidden></p>
+        <div class="actions"><button class="btn" id="btnSalvarItem">Adicionar equipamento</button><button class="btn ghost" id="btnCancelarEdicaoItem" type="button" hidden>Cancelar edição</button></div>
+      </form>
+      <div id="tabelaItens"></div>
+    </div>
+  </section>
+
+  <!-- ADMIN PROFESSORES -->
+  <section id="aview-professores" hidden>
+    <div class="title"><h2>Professores</h2><p class="sub">Cadastre nome completo, matrícula e setor/curso. Os ativos podem buscar pelo nome ou matrícula.</p></div>
+    <div class="card">
+      <h2 id="tituloFormProf">Novo professor</h2>
+      <form id="formProf" style="margin-top:14px">
+        <div class="grid-3">
+          <div class="field"><label for="pMatricula">Matrícula</label><input id="pMatricula" maxlength="40" placeholder="Ex.: 202400123"></div>
+          <div class="field"><label for="pNome">Nome completo</label><input id="pNome" minlength="3" maxlength="120" required></div>
+          <div class="field"><label for="pSetor">Setor / curso</label><input id="pSetor" maxlength="80" placeholder="Ex.: Desenvolvimento"></div>
+        </div>
+        <div class="field" style="max-width:220px"><label for="pAtivo">Situação do cadastro</label><select id="pAtivo"><option value="true">Ativo</option><option value="false">Inativo</option></select></div>
+        <p id="formProfMsg" class="msg" role="status" hidden></p>
+        <div class="actions"><button class="btn" id="btnSalvarProf">Adicionar professor</button><button class="btn ghost" id="btnCancelarEdicaoProf" type="button" hidden>Cancelar edição</button></div>
+      </form>
+      <div id="tabelaProf"></div>
+    </div>
+  </section>
+
+  <!-- ADMIN LAB TÉRREO -->
+  <section id="aview-lab" hidden>
+    <div class="title"><h2>Grade do Laboratório Térreo</h2><p class="sub">Defina em quais dias e turnos o Laboratório Térreo é reservado ao Curso de Desenvolvimento ou fica livre para uso comum.</p></div>
+    <div class="card">
+      <div id="labAdminGrid" class="lab-grid"></div>
+      <div class="actions" style="margin-top:18px">
+        <button class="btn" id="btnSalvarLab">Salvar grade semanal</button>
+        <span class="hint">As alterações valem imediatamente no formulário de reserva.</span>
+      </div>
+      <p id="labMsg" class="msg" role="status" hidden></p>
+    </div>
+  </section>
+
+  <!-- ADMIN RELATÓRIOS -->
+  <section id="aview-relatorios" hidden>
+    <div class="title"><h2>Relatórios</h2><p class="sub">Consulte as reservas registradas por período.</p></div>
+    <div class="card">
+      <div class="grid">
+        <div class="field"><label for="relInicio">Data inicial</label><input type="date" id="relInicio"></div>
+        <div class="field"><label for="relFim">Data final</label><input type="date" id="relFim"></div>
+      </div>
+      <div class="actions"><button class="btn" id="btnRelAplicar">Aplicar período</button><button class="btn ghost" id="btnRelCsv">Baixar CSV</button></div>
+    </div>
+    <div class="stats" id="relResumo"></div>
+    <div class="card"><h2>Uso por equipamento</h2><div id="relItens"></div></div>
+    <div class="card"><h2>Uso por professor</h2><div id="relProf"></div></div>
+    <div class="card"><h2>Uso por turno</h2><div id="relTurno"></div></div>
+    <div class="card"><h2>Reservas do período</h2><div id="relDetalhe"></div></div>
+  </section>
+</main>
+
+<!-- MODAL COMPROVANTE -->
+<dialog id="modalComprovante" aria-labelledby="tituloComprovante">
+  <div class="dhead">
+    <h2 id="tituloComprovante">Comprovante de reserva</h2>
+    <button class="btn ghost sm" id="btnFecharComprovante" type="button">Fechar</button>
+  </div>
+  <div id="comprovanteHolder"></div>
+  <div class="actions">
+    <button class="btn" id="btnBaixarPng">Salvar PNG</button>
+    <button class="btn ghost" id="btnBaixarPdf">Salvar PDF</button>
+    <a class="btn ghost" id="btnWhatsapp" href="https://wa.me/?text=Comprovante" target="_blank" rel="noopener noreferrer">Enviar no WhatsApp</a>
+    <button class="btn danger-btn" id="btnDevolverModal" type="button" hidden>Devolver / Liberar</button>
+  </div>
+  <p class="hint">O WhatsApp abre com o resumo completo em texto. Anexe o PNG ou PDF salvo se quiser enviar o arquivo.</p>
+  <p id="receiptMsg" class="msg" role="status" hidden></p>
+</dialog>
+
+<!-- MODAL SENHA -->
+<dialog id="modalSenha" aria-labelledby="tituloSenha" style="max-width:460px">
+  <div class="dhead"><h2 id="tituloSenha">Senha do setor</h2><button class="btn ghost sm" id="btnFecharSenha" type="button">Fechar</button></div>
+  <form id="formTrocarSenha">
+    <div class="field"><label for="senhaAtual">Senha atual</label><input id="senhaAtual" type="password" required maxlength="512" autocomplete="current-password"></div>
+    <div class="field"><label for="senhaNova3">Nova senha</label><input id="senhaNova3" type="password" required minlength="8" maxlength="512" autocomplete="new-password"></div>
+    <div class="field"><label for="senhaNova4">Repita a nova senha</label><input id="senhaNova4" type="password" required minlength="8" maxlength="512" autocomplete="new-password"></div>
+    <p id="senhaMsg" class="msg" role="status" hidden></p>
+    <p class="hint" style="margin-bottom:10px">Ao salvar, as sessões anteriores serão encerradas.</p>
+    <button class="btn" id="btnSalvarSenha">Salvar nova senha</button>
+  </form>
+</dialog>
+
+<!-- MODAL DEVOLUÇÃO -->
+<dialog id="modalDevolucao" aria-labelledby="tituloDevolucao" style="max-width:460px">
+  <div class="dhead">
+    <h2 id="tituloDevolucao">Devolver / Liberar item</h2>
+    <button class="btn ghost sm" id="btnFecharDevolucao" type="button">Cancelar</button>
+  </div>
+  <form id="formDevolucao">
+    <div class="field">
+      <label for="devMotivo">Observação ou defeito (opcional)</label>
+      <textarea id="devMotivo" rows="3" maxlength="400" placeholder="Se estiver tudo certo, pode deixar em branco. Ex.: Cabo HDMI com mau contato."></textarea>
+    </div>
+    <p class="hint" style="margin-bottom:14px">Essa informação ficará salva no painel do setor e no comprovante.</p>
+    <div class="actions">
+      <button class="btn ok-btn" id="btnConfirmarDevolucao" type="submit">Confirmar devolução</button>
+      <button class="btn ghost" id="btnCancelarDevolucao" type="button">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" hidden></div>
+
+<script id="sgr-standalone-config">
+const SGR_CONFIG = {
+  // Aponta automaticamente para o servidor local Node.js (http://localhost:3000)
+  dataApiUrl: window.location.origin,
+  apiKey: "",
+  assetsBaseUrl: ""
+};
+
+function resolveAssetUrl(path) {
+  if (!path) return "";
+  if (/^https?:\/\//i.test(path)) return path;
+  if (SGR_CONFIG.assetsBaseUrl) {
+    return SGR_CONFIG.assetsBaseUrl.replace(/\/$/, "") + "/" + path.replace(/^\//, "");
+  }
+  return path;
+}
+
+// Cliente local compatível com as rotas /api/* do server.js
+function createDirectNeonClient() {
+  async function api(path, init = {}) {
+    const method = (init.method || "GET").toUpperCase();
+    const body = init.body ? (typeof init.body === "string" ? JSON.parse(init.body) : init.body) : null;
+
+    if (path.startsWith("/sgr_itens") && method === "GET") {
+      const d = await fetch("/api/dados").then(r => r.json());
+      return d.itens || [];
+    }
+   if (path.startsWith("/sgr_reservas") && method === "GET") {
+      if (path.includes("protocolo=eq.")) {
+        const proto = decodeURIComponent(path.split("protocolo=eq.")[1].split("&")[0]).toUpperCase();
+        const d = await fetch("/api/dados").then(r => r.json());
+        const mapItem = new Map((d.reservaItens || []).map(ri => [ri.reserva_id, ri.item_id]));
+        return (d.reservas || [])
+          .filter(r => String(r.protocolo || "").toUpperCase().startsWith(proto))
+          .map(r => ({ ...r, item_id: r.item_id || mapItem.get(r.id) || null }));
+      }
+      const d = await fetch("/api/dados").then(r => r.json());
+      const mapItem = new Map((d.reservaItens || []).map(ri => [ri.reserva_id, ri.item_id]));
+      return (d.reservas || []).map(r => ({ ...r, item_id: r.item_id || mapItem.get(r.id) || null }));
+    }
+    if (path.startsWith("/sgr_professores") && method === "GET") {
+      const d = await fetch("/api/dados").then(r => r.json());
+      return d.professores || [];
+    }
+    if (path.startsWith("/tipos_item") && method === "GET") {
+      const d = await fetch("/api/dados").then(r => r.json());
+      return d.tipos || [];
+    }
+    if (path.startsWith("/sgr_acesso") && method === "GET") {
+      return [{ id: 1 }];
+    }
+
+    if (path.startsWith("/sgr_itens")) {
+      const idMatch = path.match(/id=eq\.([^&]+)/);
+      const url = idMatch ? `/api/itens/${idMatch[1]}` : "/api/itens";
+      const res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const data = await res.json();
+      return Array.isArray(data) ? data : [data];
+    }
+    if (path.startsWith("/sgr_professores")) {
+      const idMatch = path.match(/professor_id=eq\.([^&]+)/);
+      const url = idMatch ? `/api/professores/${idMatch[1]}` : "/api/professores";
+      const res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const data = await res.json();
+      return Array.isArray(data) ? data : [data];
+    }
+    if (path.startsWith("/sgr_reservas")) {
+      const idMatch = path.match(/id=eq\.([^&]+)/);
+      const url = idMatch ? `/api/reservas/${idMatch[1]}` : "/api/reservas";
+      const res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const text = await res.text();
+      let data = null;
+      try { data = JSON.parse(text); } catch { throw new Error(`Erro no servidor (${res.status}) em ${method} ${url}`); }
+      if (!res.ok) throw new Error(data?.error || "Erro ao atualizar reserva no servidor");
+      return Array.isArray(data) ? data : [data];
+    }
+    if (path.startsWith("/sgr_sessoes") || path.startsWith("/rpc/sgr_token_valido")) {
+      return path.includes("sgr_token_valido") ? true : [{ ok: true }];
+    }
+    return [];
+  }
+
+  async function request(path, init = {}) {
+    const data = await api(path, init);
+    return new Response(JSON.stringify(data), { status: 200, headers: { "Content-Type": "application/json" } });
+  }
+
+  return Object.freeze({
+    request,
+    api,
+    auth: async () => { throw new Error("Desativado no modo local."); },
+    getSession: async () => null
+  });
+}
+</script>
+<script>
+const client = createDirectNeonClient();
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
+const logo="img/logo.png";
+const items="/sgr_itens", profs="/sgr_professores", bookings="/sgr_reservas", access="/sgr_acesso", sessions="/sgr_sessoes";
+const ic="id,nome,tipo,descricao,patrimonio,status,imagem_url,created_at";
+const pc="professor_id,nome,setor,ativo,created_at";
+const rc="id,protocolo,professor_id,professor_nome,professor_setor,item_id,uso_data,turno,hora_inicio,hora_fim,destino,finalidade,status,retirada_em,devolucao_em,observacao_devolucao,created_at";
+
+const turns={
+  tarde:["Tarde","14:20","18:30"],
+  noite:["Noite","19:00","22:40"],
+  ambos:["Tarde e noite","14:20","22:40"]
+};
+const statuses={
+  reservada:"Reservada",em_uso:"Em uso",devolvida:"Devolvida",cancelada:"Cancelada",encerrada:"Dia encerrado",
+  ativo:"Ativo",manutencao:"Em manutenção",inativo:"Inativo"
+};
+const weekDays=[
+  {key:"1",label:"Segunda-feira"},
+  {key:"2",label:"Terça-feira"},
+  {key:"3",label:"Quarta-feira"},
+  {key:"4",label:"Quinta-feira"},
+  {key:"5",label:"Sexta-feira"},
+  {key:"6",label:"Sábado"}
+];
+const defaultLabSchedule={
+  "1":{tarde:"dev",noite:"dev"},
+  "2":{tarde:"livre",noite:"dev"},
+  "3":{tarde:"dev",noite:"livre"},
+  "4":{tarde:"livre",noite:"dev"},
+  "5":{tarde:"livre",noite:"livre"},
+  "6":{tarde:"livre",noite:"livre"}
+};
+
+const st={
+  items:[],profs:[],bookings:[],types:[],loaded:false,loading:false,
+  selectedItems:new Set(),prof:null,token:"",receipt:null,screen:"public",aview:"reservas",
+  matriculas:loadMatriculas(),
+  labSchedule:loadLabSchedule()
+};
+
+function loadMatriculas(){try{return JSON.parse(localStorage.getItem("sgr.matriculas")||"{}")}catch{return{}}}
+function saveMatriculas(){try{localStorage.setItem("sgr.matriculas",JSON.stringify(st.matriculas))}catch{}}
+function getMatricula(prof){return prof?.matricula||st.matriculas[prof?.professor_id]||""}
+function loadLabSchedule(){try{return JSON.parse(localStorage.getItem("sgr.lab_terreo")||"null")||structuredClone(defaultLabSchedule)}catch{return structuredClone(defaultLabSchedule)}}
+function saveLabSchedule(){try{localStorage.setItem("sgr.lab_terreo",JSON.stringify(st.labSchedule))}catch{}}
+
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const val=id=>$(id).value, trim=id=>val(id).trim(), nullable=id=>trim(id)||null;
+const show=(id,on=true)=>{$(id).hidden=!on};
+const today=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`};
+const day=d=>d?String(d).slice(0,10).split("-").reverse().join("/"):"—";
+const clock=t=>t?String(t).slice(0,5):"—";
+const dateTime=x=>x?new Date(x).toLocaleString("pt-BR"):"—";
+const turn=x=>turns[x]?.[0]||x||"—";
+const label=x=>statuses[x]||x||"—";
+const eff=r=>["reservada","em_uso"].includes(r.status)&&r.uso_data<today()?"encerrada":r.status;
+const findItem=id=>st.items.find(i=>i.id===id);
+const itemName=id=>findItem(id)?.nome||"Equipamento removido";
+const isLabTerreo=i=>/t[eé]rreo/i.test(i?.nome||"")&&/lab/i.test(i?.nome||"");
+const initials=n=>String(n||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase()||"").join("")||"?";
+
+function toMin(t){const [h,m]=String(t||"0:0").slice(0,5).split(":").map(Number);return (h||0)*60+(m||0)}
+function overlap(a1,a2,b1,b2){return toMin(a1)<toMin(b2)&&toMin(b1)<toMin(a2)}
+
+function conflictFor(itemId,dataUso,turnoSel,hIni,hFim){
+  return st.bookings.find(r=>{
+    if(r.item_id!==itemId)return false;
+    if(!["reservada","em_uso"].includes(eff(r)))return false;
+    if(r.uso_data!==dataUso)return false;
+    const sameTurn=r.turno==="ambos"||turnoSel==="ambos"||r.turno===turnoSel;
+    if(!sameTurn)return false;
+    return overlap(hIni,hFim,r.hora_inicio,r.hora_fim);
+  });
+}
+
+function labBlockedReason(dataUso,turnoSel){
+  if(!dataUso)return "";
+  const [y,m,d]=dataUso.split("-").map(Number);
+  const dow=String(new Date(y,m-1,d).getDay());
+  const cfg=st.labSchedule[dow];
+  if(!cfg)return "";
+  if((turnoSel==="tarde"||turnoSel==="ambos")&&cfg.tarde==="dev")return "Laboratório Térreo reservado para o Curso de Desenvolvimento no turno da tarde.";
+  if((turnoSel==="noite"||turnoSel==="ambos")&&cfg.noite==="dev")return "Laboratório Térreo reservado para o Curso de Desenvolvimento no turno da noite.";
+  return "";
+}
+
+function msg(id,text="",kind=""){const e=$(id);e.textContent=text;e.className="msg"+(kind?" "+kind:"");e.hidden=!text}
+let toastTimer;
+function toast(text,error=false){const x=$("toast");x.textContent=text;x.className=error?"error":"";x.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>x.hidden=true,5000)}
+function screen(name){st.screen=name;show("publicBar",name==="public");show("screenPublic",name==="public");show("screenAuth",name==="auth");show("adminBar",name==="admin");show("screenAdmin",name==="admin");window.scrollTo(0,0)}
+function setToken(t){st.token=t;try{if(t)sessionStorage.setItem("sgr.sessao",t);else sessionStorage.removeItem("sgr.sessao")}catch{}$("btnAcessoSetor").textContent=t?"Painel do setor":"Acesso do setor"}
+function busy(id,text){let button=$(id),old=button.textContent;button.disabled=true;button.textContent=text;return ()=>{button.disabled=false;button.textContent=old}}
+function listen(id,event,fn){$(id).addEventListener(event,fn)}
+function form(id,fn){listen(id,"submit",e=>{e.preventDefault();fn()})}
+function errText(e){if(e?.code==="P0001"&&e.message)return e.message;if(e?.code==="23505")return "Já existe um cadastro com esses dados.";if(e?.code==="42501")return "Operação não autorizada. Entre novamente e tente outra vez.";return e?.message||"Não foi possível concluir a operação."}
+function one(rows){if(!Array.isArray(rows)||rows.length!==1)throw Error("O servidor não retornou a confirmação esperada.");return rows[0]}
+function rows(x){if(!Array.isArray(x))throw Error("O servidor retornou dados em um formato inesperado.");return x}
+async function write(path,method,body,repr=false){
+ if(repr)return one(await client.api(path,{method,body,headers:{Prefer:"return=representation"}}));
+ const response=await client.request(path,{method,body,headers:{Prefer:"return=minimal"}});
+ if(response.ok)return;
+ const data=await response.json().catch(()=>null);
+ throw Object.assign(Error(typeof data?.message==="string"?data.message:"Não foi possível concluir a operação."),{code:data?.code,status:response.status});
+}
+const sectorBody=b=>({...b,sgr_token:st.token});
+function thumb(i,small=false){let url="";const raw=i?.imagem_url||"";if(raw){if(/^https?:\/\//i.test(raw)){try{const u=new URL(raw);if(["https:","http:"].includes(u.protocol)&&!u.username&&!u.password)url=u.href}catch{}}else{url=resolveAssetUrl(raw)}}
+ return `<span class="thumb${small?" small":""}">${url?`<img src="${esc(url)}" alt="Foto de ${esc(i.nome)}" loading="lazy" referrerpolicy="no-referrer">`:esc(i?.tipo?.slice(0,2).toUpperCase()||"EQ")}</span>`}
+const pill=(text,kind="")=>`<span class="pill ${kind}">${esc(text)}</span>`;
+const situation=s=>pill(label(s),s==="devolvida"||s==="ativo"?"ok":s==="em_uso"||s==="manutencao"?"warn":s==="cancelada"?"danger":"");
+const empty=text=>`<p class="empty">${esc(text)}</p>`;
+function table(head,body,caption=""){return body.length?`<div class="table-wrap" tabindex="0"><table>${caption?`<caption>${esc(caption)}</caption>`:""}<thead><tr>${head.map(x=>`<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${body.map(row=>`<tr>${row.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:empty("Nenhum registro encontrado.")}
+function nav(kind,value){all(`[data-${kind}view]`).forEach(b=>{const x=b.dataset[kind+"view"],on=x===value;show(kind+"view-"+x,on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});if(kind==="a"){st.aview=value;if(value==="relatorios")reports();if(value==="lab")renderLabAdmin()}if(kind==="p"&&value==="lab")renderLabPublic();window.scrollTo(0,0)}
+
+function renderTeacher(source){
+  const activeProfs=st.profs.filter(x=>x.ativo);
+  let p=null;
+  if(source==="matricula"){
+    const m=trim("profMatricula").toLowerCase();
+    if(m)p=activeProfs.find(x=>getMatricula(x).toLowerCase()===m);
+    if(p)$("profNome").value=p.nome;
+  } else {
+    const t=trim("profNome").toLocaleLowerCase("pt-BR");
+    if(t)p=activeProfs.find(x=>x.nome.trim().toLocaleLowerCase("pt-BR")===t);
+    if(p&&getMatricula(p))$("profMatricula").value=getMatricula(p);
+  }
+  const chip=$("profChip");
+  if(p){
+    const mat=getMatricula(p);
+    chip.className="prof-card";
+    chip.innerHTML=`<div class="prof-meta"><span class="prof-avatar">${esc(initials(p.nome))}</span><div><strong>${esc(p.nome)}</strong><small>${mat?"Matrícula: "+esc(mat)+" · ":""}${esc(p.setor||"Professor(a) cadastrado(a)")}</small></div></div><span class="pill ok">Cadastro vinculado</span>`;
+    chip.hidden=false;
+  } else {
+    chip.hidden=true;chip.innerHTML="";
+  }
+  st.prof=p;
+  return p;
+}
+
+function updateSelectedBar(){
+  const n=st.selectedItems.size;
+  show("selectedBar",n>0);
+  $("selectedCount").textContent=`${n} ${n===1?"item selecionado":"itens selecionados"}`;
+}
+
+function publicRender(){
+  const activeProfs=st.profs.filter(p=>p.ativo);
+  $("profRoster").innerHTML=activeProfs.map(p=>{const m=getMatricula(p);return `<option value="${esc(p.nome)}">${esc((m?m+" · ":"")+(p.setor||"Cadastro do setor"))}</option>`}).join("");
+  $("profMatRoster").innerHTML=activeProfs.filter(p=>getMatricula(p)).map(p=>`<option value="${esc(getMatricula(p))}">${esc(p.nome)}</option>`).join("");
+  renderTeacher();
+  renderLabPublic();
+
+  const dataUso=val("dataUso"),turnoSel=val("turno"),hIni=val("horaInicio"),hFim=val("horaFim");
+  const labReason=labBlockedReason(dataUso,turnoSel);
+  msg("labAviso",labReason,"warn");
+
+  const state=st.loading?"Carregando…":"Dados indisponíveis. Tente carregar novamente.";
+  if(!st.loaded){
+    $("itensList").innerHTML=empty(state);
+    $("agendaLista").innerHTML=empty(state);
+    $("btnReservar").disabled=true;
+    return;
+  }
+
+  let anyAvail=false;
+  $("itensList").innerHTML=st.items.map(i=>{
+    const conf=conflictFor(i.id,dataUso,turnoSel,hIni,hFim);
+    const labBlock=isLabTerreo(i)&&labReason;
+    const dis=i.status!=="ativo"||!!conf||!!labBlock;
+    if(dis)st.selectedItems.delete(i.id); else anyAvail=true;
+    const checked=st.selectedItems.has(i.id);
+    const badgeText=i.status!=="ativo"?label(i.status):labBlock?"Curso de Desenvolvimento":conf?`Ocupado (${clock(conf.hora_inicio)}–${clock(conf.hora_fim)}) por ${conf.professor_nome}`:"Disponível";
+    const badgeKind=labBlock?"dev":dis?"warn":"ok";
+    return `<label class="item"><input type="checkbox" name="item" value="${esc(i.id)}"${dis?" disabled":checked?" checked":""}>${thumb(i)}<span class="info"><strong>${esc(i.nome)}</strong><span class="meta">${esc(i.tipo)} · patr. ${esc(i.patrimonio||"—")}</span>${i.descricao?`<span class="meta">${esc(i.descricao)}</span>`:""}${pill(badgeText,badgeKind)}</span></label>`;
+  }).join("")||empty("Nenhum equipamento cadastrado ainda.");
+
+  $("btnReservar").disabled=!st.loaded||!anyAvail;
+  updateSelectedBar();
+
+  const groups=[
+    ["Em uso agora",st.bookings.filter(r=>eff(r)==="em_uso")],
+    ["Reservados",st.bookings.filter(r=>eff(r)==="reservada").slice().sort((a,b)=>a.uso_data.localeCompare(b.uso_data))],
+    ["Finalizados recentemente",st.bookings.filter(r=>!["em_uso","reservada"].includes(eff(r))).slice(0,20)]
+  ];
+  $("agendaLista").innerHTML=groups.map(([title,list])=>list.length?`<h2 class="group">${title}</h2>${list.map(r=>{
+    const e=eff(r),canReturn=["reservada","em_uso"].includes(e);
+    return `<article class="entry"><div class="row">${thumb(findItem(r.item_id),true)}<div><h3>${esc(itemName(r.item_id))}</h3><p class="meta">${esc(r.professor_nome||"Professor(a)")}${r.professor_setor?" · "+esc(r.professor_setor):""}</p><p class="meta">${day(r.uso_data)} · ${esc(turn(r.turno))} · ${clock(r.hora_inicio)} às ${clock(r.hora_fim)} · Local: ${esc(r.destino)}</p></div></div><div class="actions">${situation(e)}${canReturn?`<button class="btn danger-btn sm" data-pub-dev="${esc(r.id)}">Devolver / Liberar</button>`:""}<button class="btn ghost sm" data-rec="${esc(r.id)}">Comprovante</button></div></article>`;
+  }).join("")}`:"").join("")||empty("Nenhuma reserva registrada por enquanto.");
+}
+
+function renderLabPublic(){
+  $("labPublicGrid").innerHTML=weekDays.map(d=>{
+    const cfg=st.labSchedule[d.key]||{tarde:"livre",noite:"livre"};
+    return `<div class="lab-day"><strong>${d.label}</strong>
+      <div class="lab-slot ${cfg.tarde}"><span>Tarde (14:20–18:30)</span><span>${cfg.tarde==="dev"?"Dev.":"Livre"}</span></div>
+      <div class="lab-slot ${cfg.noite}"><span>Noite (19:00–22:40)</span><span>${cfg.noite==="dev"?"Dev.":"Livre"}</span></div>
+    </div>`;
+  }).join("");
+}
+
+function renderLabAdmin(){
+  $("labAdminGrid").innerHTML=weekDays.map(d=>{
+    const cfg=st.labSchedule[d.key]||{tarde:"livre",noite:"livre"};
+    return `<div class="lab-day"><strong>${d.label}</strong>
+      <label class="meta" style="margin:6px 0 2px">Tarde (14:20–18:30)</label>
+      <select data-lab-day="${d.key}" data-lab-turn="tarde"><option value="livre"${cfg.tarde==="livre"?" selected":""}>Livre (uso comum)</option><option value="dev"${cfg.tarde==="dev"?" selected":""}>Curso de Desenvolvimento</option></select>
+      <label class="meta" style="margin:8px 0 2px">Noite (19:00–22:40)</label>
+      <select data-lab-day="${d.key}" data-lab-turn="noite"><option value="livre"${cfg.noite==="livre"?" selected":""}>Livre (uso comum)</option><option value="dev"${cfg.noite==="dev"?" selected":""}>Curso de Desenvolvimento</option></select>
+    </div>`;
+  }).join("");
+}
+
+listen("btnSalvarLab","click",()=>{
+  all("[data-lab-day]").forEach(sel=>{
+    const d=sel.dataset.labDay,t=sel.dataset.labTurn;
+    st.labSchedule[d]=st.labSchedule[d]||{};
+    st.labSchedule[d][t]=sel.value;
+  });
+  saveLabSchedule();
+  renderLabPublic();
+  publicRender();
+  msg("labMsg","Grade semanal do Laboratório Térreo salva com sucesso.","ok");
+});
+
+async function load(){
+  if(st.loading)return;
+  st.loading=true;show("pubErro",false);show("adminErro",false);
+  if(!st.loaded)publicRender();
+  try{
+    const [i,b,p,t]=await Promise.all([
+      client.api(`${items}?select=${ic}&order=nome.asc&limit=500`),
+      client.api(`${bookings}?select=${rc}&order=uso_data.desc,created_at.desc&limit=500`),
+      client.api(`${profs}?select=${pc}&order=nome.asc&limit=500`),
+      client.api("/tipos_item?select=nome,ordem&order=ordem.asc")
+    ]);
+    st.items=rows(i);st.bookings=rows(b);st.profs=rows(p);st.types=rows(t);st.loaded=true;
+  }catch{
+    st.loaded=false;$("pubErroTxt").textContent="Não foi possível carregar equipamentos, professores e reservas.";$("adminErroTxt").textContent="Não foi possível carregar os dados do painel.";show("pubErro");show("adminErro");
+  }finally{st.loading=false;publicRender();adminRender()}
+}
+
+all("[data-pview]").forEach(b=>b.onclick=()=>nav("p",b.dataset.pview));
+all("[data-aview]").forEach(b=>b.onclick=()=>nav("a",b.dataset.aview));
+all("[data-revelar]").forEach(b=>b.onclick=()=>{const i=$(b.dataset.revelar),reveal=i.type==="password";i.type=reveal?"text":"password";b.textContent=reveal?"Ocultar":"Mostrar";b.setAttribute("aria-pressed",String(reveal))});
+listen("btnPubRecarregar","click",load);listen("btnAdminRecarregar","click",load);
+listen("profNome","input",()=>renderTeacher("nome"));
+listen("profMatricula","input",()=>renderTeacher("matricula"));
+listen("itensList","change",e=>{if(e.target.name==="item"){if(e.target.checked)st.selectedItems.add(e.target.value);else st.selectedItems.delete(e.target.value);updateSelectedBar()}});
+listen("btnLimparSel","click",()=>{st.selectedItems.clear();publicRender()});
+
+function hours(){const t=turns[val("turno")];$("horaInicio").value=t[1];$("horaFim").value=t[2];if(st.loaded)publicRender()}
+listen("turno","change",hours);
+["dataUso","horaInicio","horaFim"].forEach(id=>listen(id,"change",()=>{if(st.loaded)publicRender()}));
+
+form("formReserva",async()=>{
+  if($("btnReservar").disabled)return;
+  const p=renderTeacher("nome");
+  const ids=[...st.selectedItems];
+  const dataUso=val("dataUso"),turnoSel=val("turno"),hIni=val("horaInicio"),hFim=val("horaFim");
+  let problem="";
+  if(trim("profNome").length<3)problem="Informe seu nome completo ou busque pela matrícula.";
+  else if(!ids.length)problem="Selecione pelo menos um equipamento ou laboratório disponível.";
+  else if(dataUso<today())problem="A data de uso não pode estar no passado.";
+  else if(hFim<=hIni)problem="O horário de término deve ser posterior ao início.";
+  else if(turnoSel==="tarde"&&(hIni<"14:20"||hFim>"18:30"))problem="No turno da tarde, o horário deve ficar entre 14:20 e 18:30.";
+  else if(turnoSel==="noite"&&(hIni<"19:00"||hFim>"22:40"))problem="No turno da noite, o horário deve ficar entre 19:00 e 22:40.";
+  else if(turnoSel==="ambos"&&(hIni<"14:20"||hFim>"22:40"))problem="No turno tarde e noite, o horário deve ficar entre 14:20 e 22:40.";
+  else if(trim("destino").length<2)problem="Informe o local de uso.";
+  else {
+    for(const id of ids){
+      const it=findItem(id);
+      if(!it||it.status!=="ativo"){problem="Um dos itens selecionados não está disponível.";break}
+      if(isLabTerreo(it)&&labBlockedReason(dataUso,turnoSel)){problem=labBlockedReason(dataUso,turnoSel);break}
+      if(conflictFor(id,dataUso,turnoSel,hIni,hFim)){problem=`O item "${it.nome}" já está reservado nesse horário.`;break}
+    }
+  }
+  if(problem){msg("formReservaMsg",problem,"error");return}
+
+  const done=busy("btnReservar","Enviando…");msg("formReservaMsg");
+  try{
+    const savedList=[];
+    const dNow = new Date();
+const proto = `SGR-${String(dNow.getFullYear()).slice(-2)}${String(dNow.getMonth()+1).padStart(2,"0")}${String(dNow.getDate()).padStart(2,"0")}-${Math.random().toString(36).slice(2,8).toUpperCase()}`;
+const baseBody={
+  protocolo:proto,
+  professor_id:p?.professor_id||null,
+  professor_nome:trim("profNome"),
+  professor_setor:p?.setor||null,
+  uso_data:dataUso,turno:turnoSel,hora_inicio:hIni,hora_fim:hFim,
+  destino:trim("destino"),finalidade:nullable("finalidade")
+};
+for(let idx = 0; idx < ids.length; idx++){
+      const id = ids[idx];
+      const itemProto = idx === 0 ? proto : `${proto}-${idx + 1}`;
+      const s = await write(`${bookings}?select=${rc}`,"POST",{...baseBody, protocolo: itemProto, item_id: id},true);
+      savedList.push({
+        ...baseBody,
+        item_id: id,
+        status: s?.status || "reservada",
+        ...s,
+        protocolo: s?.protocolo || itemProto
+      });
+    }
+    st.selectedItems.clear();
+    $("destino").value="";$("finalidade").value="";
+    try{localStorage.setItem("sgr.professor",baseBody.professor_nome)}catch{}
+    msg("formReservaMsg",`Reserva confirmada (${savedList.length} item(ns)) · Protocolo: ${savedList[0].protocolo}`,"ok");
+    receipt(savedList[0],savedList);
+    await load();
+  }catch(e){msg("formReservaMsg",errText(e)+" Confira a agenda antes de reenviar.","error")}
+  finally{done();publicRender()}
+});
+
+form("formConsulta",async()=>{
+  const done=busy("btnConsultar","Buscando…");msg("consultaMsg");
+  try{
+    const r=rows(await client.api(`${bookings}?select=${rc}&protocolo=eq.${encodeURIComponent(trim("protocoloBusca").toUpperCase())}&limit=20`));
+    if(!r.length)msg("consultaMsg","Nenhuma reserva encontrada com esse protocolo.","error");
+    else receipt(r[0],r);
+  }catch(e){msg("consultaMsg",errText(e),"error")}finally{done()}
+});
+
+async function returnBooking(id,btnEl){
+  const motivo=prompt("Devolução: deseja informar alguma observação ou defeito no equipamento? (Opcional — deixe em branco e clique OK se estiver tudo certo)");
+  if(motivo===null)return;
+  if(btnEl)btnEl.disabled=true;
+  try{
+    await write(`${bookings}?id=eq.${encodeURIComponent(id)}&select=${rc}`,"PATCH",{status:"devolvida",devolucao_em:new Date().toISOString(),observacao_devolucao:motivo.trim()||null},true);
+    toast("Item devolvido e liberado para novas reservas!");
+    if($("modalComprovante").open)$("modalComprovante").close();
+    await load();
+  }catch(e){toast(errText(e),true)}
+  finally{if(btnEl)btnEl.disabled=false}
+}
+
+listen("agendaLista","click",e=>{
+  const dev=e.target.closest("[data-pub-dev]");
+  if(dev){returnBooking(dev.dataset.pubDev,dev);return}
+  const b=e.target.closest("[data-rec]");if(!b)return;
+  const r=st.bookings.find(x=>x.id===b.dataset.rec);if(r)receipt(r);
+});
+
+/* AUTH */
+const authForms=["formLogin","formCriarSenha","formEmail","formCodigo","formRedefinir"];
+let authVersion=0,authBusy=false,recoveryEmail="",recoverySession=false,recoveryPriorSession=false;
+function authMode(mode){
+  const text={
+    wait:["Acesso do setor","Verificando o acesso…",null],
+    login:["Acesso do setor","Área exclusiva do setor responsável pelos equipamentos. Entre com a senha do setor.","formLogin","senhaLogin"],
+    create:["Primeiro acesso do setor","Ainda não há senha cadastrada. Crie a senha que será usada no painel.","formCriarSenha","senhaNova1"],
+    email:["Redefinir senha do setor","Confirme que você é o proprietário do aplicativo.","formEmail","emailDono"],
+    code:["Confirmar código","Digite o código enviado ao e-mail informado.","formCodigo","codigoDono"],
+    reset:["Definir nova senha","Ao salvar, a senha antiga e as sessões abertas deixarão de funcionar.","formRedefinir","senhaReset1"]
+  }[mode];
+  authForms.forEach(id=>show(id,id===text[2]));
+  show("btnEsqueciSenha",mode==="login");show("btnVoltarLogin",["email","code","reset"].includes(mode));
+  $("authTitulo").textContent=text[0];$("authSub").textContent=text[1];
+  if(text[3])$(text[3]).focus();
+}
+function wipe(...ids){ids.forEach(id=>{$(id).value="";if($(id).autocomplete.includes("password"))$(id).type="password";all(`[data-revelar="${id}"]`).forEach(b=>{b.textContent="Mostrar";b.setAttribute("aria-pressed","false")})})}
+async function showLogin(){const mark=++authVersion;screen("auth");authMode("wait");msg("authMsg");wipe("senhaLogin");try{const r=rows(await client.api(`${access}?select=id&limit=1`));if(mark===authVersion&&st.screen==="auth")authMode(r.length?"login":"create")}catch{if(mark===authVersion&&st.screen==="auth"){authMode("login");msg("authMsg","Não foi possível verificar o acesso no servidor.","error")}}}
+async function authTask(id,text,fn){if(authBusy)return;authBusy=true;const done=busy(id,text);["btnVoltarLogin","btnVoltarSite","btnOutroEmail","btnEsqueciSenha"].forEach(x=>$(x).disabled=true);try{await fn()}finally{done();authBusy=false;["btnVoltarLogin","btnVoltarSite","btnOutroEmail","btnEsqueciSenha"].forEach(x=>$(x).disabled=false)}}
+async function owner(){return (await client.api("/rpc/app_is_owner",{method:"POST",body:{}}))===true}
+async function endRecovery(){wipe("codigoDono","senhaReset1","senhaReset2");recoveryEmail="";$("emailDono").value="";if(recoverySession&&!recoveryPriorSession){try{await client.auth("/sign-out",{method:"POST",body:{}})}catch{return false}}recoverySession=false;return true}
+function pair(a,b,out){const n=val(a);if(n.length<8||new TextEncoder().encode(n).length>512){msg(out,"Use pelo menos 8 caracteres e no máximo 512 bytes.","error");return null}if(n!==val(b)){msg(out,"As duas senhas não são iguais.","error");$(b).focus();return null}return n}
+async function login(p){const t=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");await write(sessions,"POST",{token:t,senha:p});setToken(t);wipe("senhaLogin","senhaNova1","senhaNova2");screen("admin");nav("a",st.aview);await load()}
+listen("btnAcessoSetor","click",async()=>{if(st.token){try{if(await client.api("/rpc/sgr_token_valido",{method:"POST",body:{p_token:st.token}})===true){screen("admin");nav("a",st.aview);await load();return}setToken("")}catch{toast("Não foi possível verificar a sessão do setor.",true);return}}await showLogin()});
+listen("btnVoltarSite","click",async()=>{if(authBusy)return;++authVersion;await endRecovery();wipe("senhaLogin","senhaNova1","senhaNova2");screen("public")});
+listen("btnVoltarLogin","click",async()=>{if(authBusy)return;await endRecovery();await showLogin()});
+listen("btnVerSite","click",()=>screen("public"));
+listen("btnSairAdmin","click",()=>{setToken("");screen("public");toast("Sessão do setor encerrada nesta aba.")});
+form("formLogin",()=>authTask("btnEntrar","Entrando…",async()=>{msg("authMsg");try{await login(val("senhaLogin"))}catch(e){msg("authMsg",errText(e),"error");$("senhaLogin").select()}}));
+form("formCriarSenha",()=>authTask("btnCriarSenha","Salvando…",async()=>{const n=pair("senhaNova1","senhaNova2","authMsg");if(n===null)return;try{await write(access,"POST",{id:1,senha_nova:n});await login(n);toast("Senha do setor criada.")}catch(e){await showLogin();msg("authMsg",errText(e),"error")}}));
+listen("btnEsqueciSenha","click",async()=>{if(authBusy)return;authBusy=true;try{const s=await client.getSession();recoveryPriorSession=Boolean(s?.user&&await owner());authMode(recoveryPriorSession?"reset":"email")}catch{authMode("email")}finally{authBusy=false}});
+form("formEmail",()=>authTask("btnEnviarCodigo","Solicitando…",async()=>{msg("authMsg");const email=trim("emailDono");try{await client.auth("/email-otp/send-verification-otp",{method:"POST",body:{email,type:"sign-in"}});recoveryEmail=email;wipe("codigoDono");authMode("code");msg("authMsg","Confira sua caixa de entrada e a pasta de spam.")}catch(e){msg("authMsg","Não foi possível solicitar o código agora.","error")}}));
+listen("btnOutroEmail","click",()=>{if(!authBusy){wipe("codigoDono");authMode("email");msg("authMsg")}});
+form("formCodigo",()=>authTask("btnVerificarCodigo","Verificando…",async()=>{msg("authMsg");if(!recoveryEmail){authMode("email");return}try{await client.auth("/sign-in/email-otp",{method:"POST",body:{email:recoveryEmail,otp:trim("codigoDono")}});recoverySession=true;wipe("codigoDono")}catch{msg("authMsg","Código inválido.","error");return}try{if(await owner()){authMode("reset");return}await endRecovery();authMode("email");msg("authMsg","Esta conta não é a proprietária do aplicativo.","error")}catch{msg("authMsg","Não foi possível confirmar a conta.","error")}}));
+form("formRedefinir",()=>authTask("btnRedefinir","Salvando…",async()=>{const n=pair("senhaReset1","senhaReset2","authMsg");if(n===null)return;try{const confirmed=await client.api("/rpc/sgr_redefinir_senha",{method:"POST",body:{p_nova:n}});if(confirmed!==true)throw Error("Falha")}catch{msg("authMsg","Não foi possível redefinir a senha.","error");return}setToken("");await endRecovery();await showLogin();msg("authMsg","Senha redefinida com sucesso.","ok")}));
+listen("btnAbrirSenha","click",()=>{wipe("senhaAtual","senhaNova3","senhaNova4");msg("senhaMsg");$("modalSenha").showModal();$("senhaAtual").focus()});
+listen("btnFecharSenha","click",()=>{if(!$("btnSalvarSenha").disabled)$("modalSenha").close()});
+form("formTrocarSenha",async()=>{if($("btnSalvarSenha").disabled)return;const n=pair("senhaNova3","senhaNova4","senhaMsg");if(n===null)return;const done=busy("btnSalvarSenha","Salvando…");try{await client.api(`${access}?id=eq.1&select=id`,{method:"PATCH",body:{senha_atual:val("senhaAtual"),senha_nova:n},headers:{Prefer:"return=representation"}}).then(one);$("modalSenha").close();setToken("");await showLogin();msg("authMsg","Nova senha salva. Entre novamente.","ok")}catch(e){msg("senhaMsg",errText(e),"error")}finally{done()}});
+
+/* ADMIN TABLES & TEACHERS */
+const btn=(text,attr,id,cls="ghost")=>`<button type="button" class="btn ${cls} sm" ${attr}="${esc(id)}">${esc(text)}</button>`;
+function actionButtons(r){const id=r.id;return (r.status==="reservada"?btn("Retirada","data-ret",id)+btn("Devolver","data-dev",id,"ok-btn")+btn("Cancelar","data-cancel",id,"danger-btn"):r.status==="em_uso"?btn("Devolução","data-dev",id,"ok-btn"):"")+btn("Comprovante","data-rec",id)}
+function bookingRow(r,withActions){
+  const p=st.profs.find(x=>x.professor_id===r.professor_id),mat=getMatricula(p);
+  return [esc(r.protocolo),`<strong>${esc(r.professor_nome||"—")}</strong><div class="meta">${mat?"Mat: "+esc(mat)+" · ":""}${esc(r.professor_setor||"")}</div>`,`${esc(itemName(r.item_id))}${r.observacao_devolucao?`<div class="meta" style="color:var(--danger)"><strong>Obs.:</strong> ${esc(r.observacao_devolucao)}</div>`:""}`,day(r.uso_data),esc(turn(r.turno)),clock(r.hora_inicio)+" – "+clock(r.hora_fim),esc(r.destino),situation(eff(r)),...(withActions?[`<div class="actions">${actionButtons(r)}</div>`]:[])];
+}
+const bookingHead=["Protocolo","Professor(a)","Equipamento","Data","Turno","Horário","Local","Situação"];
+function renderBookings(){
+  const f=val("filtroStatus"),q=trim("filtroBusca").toLocaleLowerCase("pt-BR");
+  const list=st.bookings.filter(r=>{const p=st.profs.find(x=>x.professor_id===r.professor_id),mat=getMatricula(p);return (!f||r.status===f)&&`${r.professor_nome} ${mat} ${itemName(r.item_id)} ${r.protocolo}`.toLocaleLowerCase("pt-BR").includes(q)});
+  $("tabelaReservas").innerHTML=st.loaded?table([...bookingHead,"Ações"],list.map(r=>bookingRow(r,true)),`${list.length} reserva(s) exibida(s)`):empty(st.loading?"Carregando…":"Indisponível.");
+}
+
+function adminRender(){
+  const current=val("iTipo");$("iTipo").innerHTML=st.types.map(x=>`<option>${esc(x.nome)}</option>`).join("");if(st.types.some(t=>t.nome===current))$("iTipo").value=current;
+  renderBookings();
+  $("tabelaItens").innerHTML=st.loaded?table(["Equipamento","Tipo","Patrimônio","Situação","Ações"],st.items.map(i=>[`<div class="row">${thumb(i,true)}<div><strong>${esc(i.nome)}</strong><div class="meta">${esc(i.descricao||"")}</div></div></div>`,esc(i.tipo),esc(i.patrimonio||"—"),situation(i.status),`<div class="actions">${btn("Editar","data-edit-item",i.id)}${btn(i.status==="ativo"?"Desativar":"Ativar","data-toggle-item",i.id)}${btn("Excluir","data-del-item",i.id)}</div>`])):empty("Carregando…");
+  document.querySelectorAll("[data-del-item]").forEach(b=>{
+    b.onclick=async()=>{
+      const id=b.dataset.delItem;
+      if(!confirm("Deseja realmente excluir este equipamento? Essa ação não pode ser desfeita."))return;
+      try{
+        await write(`${items}?id=eq.${id}`,"DELETE");
+        await load();
+      }catch(err){
+        alert("Erro ao excluir equipamento: "+err.message);
+      }
+    };
+  });
+  $("tabelaProf").innerHTML=st.loaded?(st.profs.length?`<div class="prof-list">${st.profs.map(p=>{
+    const mat=getMatricula(p);
+    return `<article class="prof-tile"><div class="prof-tile-head"><span class="prof-avatar blue">${esc(initials(p.nome))}</span><div><strong>${esc(p.nome)}</strong><span class="meta">${esc(p.setor||"Setor não informado")}</span></div></div><div class="prof-tile-meta"><span class="pill">${mat?"Matrícula: "+esc(mat):"Sem matrícula"}</span>${situation(p.ativo?"ativo":"inativo")}</div><div class="actions">${btn("Editar","data-edit-prof",p.professor_id)}${btn(p.ativo?"Desativar":"Ativar","data-toggle-prof",p.professor_id)}</div></article>`;
+  }).join("")}</div>`:empty("Nenhum professor cadastrado.")):empty("Carregando…");
+  reports();
+}
+
+listen("filtroStatus","change",renderBookings);listen("filtroBusca","input",renderBookings);
+async function sectorError(e,out){if(e.status===401||e.status===403||e.code==="42501"){setToken("");await showLogin();msg("authMsg","Sua sessão terminou. Entre novamente.","error")}else if(out)msg(out,errText(e),"error");else toast(errText(e),true)}
+listen("tabelaReservas","click",async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.rec){const r=st.bookings.find(x=>x.id===b.dataset.rec);if(r)receipt(r);return}
+  const id=b.dataset.ret||b.dataset.cancel||b.dataset.dev;
+  const status=b.dataset.ret?"em_uso":b.dataset.cancel?"cancelada":"devolvida";
+  if(!id)return;
+  let observacao_devolucao=null;
+  if(status==="devolvida"){
+    const motivo=prompt("Devolução: deseja informar alguma observação ou defeito no equipamento? (Opcional — deixe em branco e clique OK se estiver tudo certo)");
+    if(motivo===null)return;
+    observacao_devolucao=motivo.trim()||null;
+  }else if(!confirm(status==="cancelada"?"Cancelar esta reserva?":"Confirmar a retirada?"))return;
+  b.disabled=true;try{await write(`${bookings}?id=eq.${encodeURIComponent(id)}&select=${rc}`,"PATCH",sectorBody({status,observacao_devolucao}),true);toast("Situação atualizada.");await load()}catch(e){await sectorError(e)}finally{b.disabled=false}
+});
+
+const editor={
+  Item:{path:items,cols:ic,key:"id",id:null,form:"formItem",name:"Equipamento",fields:{iNome:"nome",iTipo:"tipo",iPatrimonio:"patrimonio",iDescricao:"descricao",iImagem:"imagem_url",iStatus:"status"},fresh:"Novo equipamento",add:"Adicionar equipamento",edit:"Editar equipamento"},
+  Prof:{path:profs,cols:pc,key:"professor_id",id:null,form:"formProf",name:"Professor",fields:{pNome:"nome",pSetor:"setor",pAtivo:"ativo"},fresh:"Novo professor",add:"Adicionar professor",edit:"Editar professor"}
+};
+function edit(which,row){
+  const a=editor[which];a.id=row?.[a.key]||null;$(a.form).reset();
+  if(row){Object.entries(a.fields).forEach(([id,k])=>$(id).value=row[k]??"");if(which==="Prof")$("pMatricula").value=getMatricula(row)}
+  $("tituloForm"+which).textContent=row?a.edit:a.fresh;$("btnSalvar"+which).textContent=row?"Salvar alterações":a.add;show("btnCancelarEdicao"+which,!!row);msg(a.form+"Msg");
+  if(row)$(which==="Prof"?"pMatricula":Object.keys(a.fields)[0]).focus();
+}
+for(const which of ["Item","Prof"]){
+  const a=editor[which],isItem=which==="Item";
+  listen("btnCancelarEdicao"+which,"click",()=>edit(which));
+  form(a.form,async()=>{
+    const submit="btnSalvar"+which;if($(submit).disabled)return;
+    const body=isItem?{nome:trim("iNome"),tipo:val("iTipo"),patrimonio:nullable("iPatrimonio"),descricao:nullable("iDescricao"),imagem_url:nullable("iImagem"),status:val("iStatus")}:{nome:trim("pNome"),setor:nullable("pSetor"),ativo:val("pAtivo")==="true"};
+    if(body.nome.length<(isItem?2:3)){msg(a.form+"Msg","Informe o nome completo.","error");return}
+    const id=a.id,done=busy(submit,"Salvando…");
+    try{
+      const saved=await write(`${a.path}?${id?`${a.key}=eq.${encodeURIComponent(id)}&`:""}select=${a.cols}`,id?"PATCH":"POST",sectorBody(body),true);
+      if(!isItem&&saved?.professor_id){
+        const mat=trim("pMatricula");
+        if(mat)st.matriculas[saved.professor_id]=mat;else delete st.matriculas[saved.professor_id];
+        saveMatriculas();
+      }
+      edit(which);msg(a.form+"Msg",a.name+" salvo com sucesso.","ok");await load();
+    }catch(e){await sectorError(e,a.form+"Msg")}
+    finally{done();$(submit).textContent=a.id?"Salvar alterações":a.add}
+  });
+  listen(isItem?"tabelaItens":"tabelaProf","click",async e=>{
+    const b=e.target.closest("button");if(!b)return;
+    const ed=b.dataset[isItem?"editItem":"editProf"],toggle=b.dataset[isItem?"toggleItem":"toggleProf"];
+    const row=(isItem?st.items:st.profs).find(x=>x[a.key]===(ed||toggle));if(!row)return;
+    if(ed){edit(which,row);return}
+    b.disabled=true;
+    try{await write(`${a.path}?${a.key}=eq.${encodeURIComponent(toggle)}&select=${a.cols}`,"PATCH",sectorBody(isItem?{status:row.status==="ativo"?"inativo":"ativo"}:{ativo:!row.ativo}),true);await load();toast("Situação atualizada.")}
+    catch(e){await sectorError(e)}finally{b.disabled=false}
+  });
+}
+
+/* RELATÓRIOS */
+function inPeriod(){const start=val("relInicio"),end=val("relFim");return st.bookings.filter(r=>(!start||r.uso_data>=start)&&(!end||r.uso_data<=end))}
+function reports(){
+  const valid=!(val("relInicio")&&val("relFim")&&val("relInicio")>val("relFim"));
+  $("btnRelCsv").disabled=!st.loaded||!valid;
+  if(!st.loaded||!valid){$("relResumo").innerHTML=empty("Ajuste o período para ver os dados.");["relItens","relProf","relTurno","relDetalhe"].forEach(id=>$(id).replaceChildren());return}
+  const list=inPeriod(),names=["reservada","em_uso","devolvida","encerrada","cancelada"];
+  $("relResumo").innerHTML=[["Reservas",list.length],...names.map(n=>[label(n),list.filter(r=>eff(r)===n).length])].map(([l,n])=>`<div class="stat"><span>${l}</span><b>${n}</b></div>`).join("");
+  function group(id,title,field,fmt){const c=new Map();list.forEach(r=>{const x=r[field]||"—";c.set(x,(c.get(x)||0)+1)});$(id).innerHTML=table([title,"Reservas","% do total"],[...c.entries()].sort((a,b)=>b[1]-a[1]).map(([x,n])=>[esc(fmt(x)),n,Math.round(100*n/(list.length||1))+"%"]))}
+  group("relItens","Equipamento","item_id",itemName);group("relProf","Professor(a)","professor_nome",x=>x);group("relTurno","Turno","turno",turn);
+  $("relDetalhe").innerHTML=table(bookingHead,list.map(r=>bookingRow(r,false)));
+}
+["relInicio","relFim"].forEach(id=>listen(id,"change",reports));listen("btnRelAplicar","click",reports);
+function saveFile(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000)}
+listen("btnRelCsv","click",()=>{
+  const list=inPeriod().slice().sort((a,b)=>a.uso_data.localeCompare(b.uso_data));if(!list.length){toast("Não há reservas no período.",true);return}
+  const headers=["Protocolo","Professor","Matrícula","Setor","Equipamento","Data","Turno","Início","Fim","Local","Situação"];
+  const csv=x=>'"'+String(x??"").replace(/"/g,'""')+'"';
+  const data=list.map(r=>{const p=st.profs.find(x=>x.professor_id===r.professor_id);return[r.protocolo,r.professor_nome,getMatricula(p),r.professor_setor,itemName(r.item_id),day(r.uso_data),turn(r.turno),clock(r.hora_inicio),clock(r.hora_fim),r.destino,label(eff(r))]});
+  saveFile(new Blob(["\ufeff"+[headers,...data].map(row=>row.map(csv).join(";")).join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}),`relatorio-sgr-edu.csv`);
+});
+
+/* COMPROVANTE */
+function receipt(r,groupList){
+  const list=groupList&&groupList.length?groupList:[r];
+  const p=st.profs.find(x=>x.professor_id===r.professor_id);
+  const mat=getMatricula(p);
+  const itemsList=list.map(x=>{const it=findItem(x.item_id);return {id:x.id,nome:it?.nome||itemName(x.item_id),tipo:it?.tipo||"—",patrimonio:it?.patrimonio||"Não informado"}});
+  const d={...r,itemsList,matricula:mat,emissao:dateTime(new Date())};
+  st.receipt=d;
+  const itensHtml=`<div class="r-items-list">${itemsList.map(i=>`<div class="r-item-chip"><strong>${esc(i.nome)}</strong><span>${esc(i.tipo)} · Patr.: ${esc(i.patrimonio)}</span></div>`).join("")}</div>`;
+  $("comprovanteHolder").innerHTML=`<article class="receipt">
+    <header class="rhead">
+      <div class="brand"><img src="${logo}" alt="SGR-Edu" width="52" height="44"><div><strong>Comprovante de reserva</strong><small>IEEP · SGR-Edu</small></div></div>
+      <div class="proto-badge"><small>PROTOCOLO</small><br><b>${esc(d.protocolo)}</b></div>
+    </header>
+    <div class="rbody">
+      <div class="rsection"><h3>Professor(a) solicitante</h3><dl>
+        <dt>Nome</dt><dd>${esc(d.professor_nome||"—")}</dd>
+        <dt>Matrícula</dt><dd>${esc(d.matricula||"Não informada")}</dd>
+        <dt>Setor / Curso</dt><dd>${esc(d.professor_setor||"—")}</dd>
+      </dl></div>
+      <div class="rsection"><h3>Equipamentos / Laboratórios (${itemsList.length})</h3>${itensHtml}</div>
+      <div class="rsection"><h3>Dados de uso</h3><dl>
+        <dt>Data</dt><dd>${day(d.uso_data)}</dd>
+        <dt>Turno</dt><dd>${esc(turn(d.turno))}</dd>
+        <dt>Horário</dt><dd>${clock(d.hora_inicio)} às ${clock(d.hora_fim)}</dd>
+        <dt>Local de uso</dt><dd>${esc(d.destino)}</dd>
+        <dt>Finalidade</dt><dd>${esc(d.finalidade||"—")}</dd>
+        <dt>Situação</dt><dd>${situation(eff(d))}</dd>
+        ${d.observacao_devolucao?`<dt>Obs. devolução</dt><dd style="color:var(--danger);font-weight:600">${esc(d.observacao_devolucao)}</dd>`:""}
+        <dt>Emitido em</dt><dd>${esc(d.emissao)}</dd>
+      </dl></div>
+    </div>
+  </article>`;
+  const share=[
+    "*Comprovante de reserva · SGR-Edu (IEEP)*",
+    "Protocolo: "+d.protocolo,
+    "Professor(a): "+(d.professor_nome||"—"),
+    d.matricula?"Matrícula: "+d.matricula:"",
+    "Itens: "+itemsList.map(i=>i.nome).join(", "),
+    "Data: "+day(d.uso_data)+" | "+turn(d.turno),
+    "Horário: "+clock(d.hora_inicio)+" às "+clock(d.hora_fim),
+    "Local: "+d.destino,
+    "Situação: "+label(eff(d)),
+    d.observacao_devolucao?"Obs. devolução: "+d.observacao_devolucao:""
+  ].filter(Boolean).join("\n");
+  $("btnWhatsapp").href="https://wa.me/?text="+encodeURIComponent(share);
+  const canReturn=["reservada","em_uso"].includes(eff(d));
+  show("btnDevolverModal",canReturn);
+  msg("receiptMsg");
+  if(!$("modalComprovante").open)$("modalComprovante").showModal();
+}
+listen("btnDevolverModal","click",()=>{if(st.receipt)returnBooking(st.receipt.id,$("btnDevolverModal"))});
+listen("btnFecharComprovante","click",()=>$("modalComprovante").close());
+
+function loadLogo(){return new Promise(resolve=>{const i=new Image(),timer=setTimeout(()=>resolve(null),2500);i.onload=()=>{clearTimeout(timer);resolve(i)};i.onerror=()=>{clearTimeout(timer);resolve(null)};i.src=logo})}
+async function receiptCanvas(d){
+  const image=await loadLogo(),c=document.createElement("canvas"),ctx=c.getContext("2d");
+  c.width=1000;
+  const baseH=540+d.itemsList.length*38+(d.observacao_devolucao?38:0);
+  c.height=baseH;
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle="#0f4c81";ctx.fillRect(0,0,c.width,130);
+  let tx=48;
+  if(image){const h=88,w=h*image.naturalWidth/image.naturalHeight;ctx.fillStyle="#fff";ctx.fillRect(42,18,w+12,h+8);ctx.drawImage(image,48,22,w,h);tx=64+w+12}
+  ctx.fillStyle="#fff";ctx.font="bold 30px system-ui";ctx.fillText("Comprovante de reserva · SGR-Edu",tx,58);
+  ctx.font="22px system-ui";ctx.fillText("Protocolo: "+d.protocolo,tx,94);
+  let y=178;
+  function line(k,v){ctx.font="bold 20px system-ui";ctx.fillStyle="#475569";ctx.fillText(k,48,y);ctx.font="22px system-ui";ctx.fillStyle="#0f172a";ctx.fillText(String(v||"—"),290,y);y+=34}
+  function head(t){ctx.font="bold 21px system-ui";ctx.fillStyle="#0f4c81";ctx.fillText(t,48,y);ctx.fillRect(48,y+8,904,1.5);y+=36}
+  head("Professor(a) solicitante");
+  line("Nome",d.professor_nome);
+  line("Matrícula",d.matricula||"Não informada");
+  line("Setor / Curso",d.professor_setor||"—");
+  y+=12;head("Equipamentos / Laboratórios ("+d.itemsList.length+")");
+  d.itemsList.forEach(i=>line("• Item",`${i.nome} (${i.tipo} · Patr. ${i.patrimonio})`));
+  y+=12;head("Dados de uso");
+  line("Data / Turno",day(d.uso_data)+" · "+turn(d.turno));
+  line("Horário",clock(d.hora_inicio)+" às "+clock(d.hora_fim));
+  line("Local",d.destino);
+  line("Situação",label(eff(d)));
+  line("Situação",label(eff(d)));
+  if(d.observacao_devolucao)line("Obs. devolução",d.observacao_devolucao);
+  line("Emitido em",d.emissao);
+  line("Emitido em",d.emissao);
+  ctx.font="18px system-ui";ctx.fillStyle="#64748b";ctx.fillText("IEEP · Apresente este comprovante ao setor responsável.",48,c.height-28);
+  return c;
+}
+function asBlob(canvas,type){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error("Falha ao criar arquivo.")),type,0.92))}
+async function pdfFromCanvas(c){
+  const img=new Uint8Array(await (await asBlob(c,"image/jpeg")).arrayBuffer()),scale=Math.min(547/c.width,794/c.height),w=(c.width*scale).toFixed(2),h=(c.height*scale).toFixed(2),left=((595-Number(w))/2).toFixed(2),bottom=(818-Number(h)).toFixed(2);
+  const enc=new TextEncoder(),parts=[],offset=[0];let pos=0;
+  function add(x){const b=typeof x==="string"?enc.encode(x):x;parts.push(b);pos+=b.length}
+  function obj(n,...xs){offset[n]=pos;add(n+" 0 obj\n");xs.forEach(add);add("\nendobj\n")}
+  add("%PDF-1.4\n");obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>");
+  const draw=`q ${w} 0 0 ${h} ${left} ${bottom} cm /Im0 Do Q\n`;
+  obj(4,`<< /Length ${draw.length} >>\nstream\n`,draw,"endstream");
+  obj(5,`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`,img,"\nendstream");
+  const start=pos;add("xref\n0 6\n0000000000 65535 f \n");offset.slice(1).forEach(n=>add(String(n).padStart(10,"0")+" 00000 n \n"));add("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+start+"\n%%EOF\n");
+  return new Blob(parts,{type:"application/pdf"});
+}
+for(const [id,ext] of [["btnBaixarPng","png"],["btnBaixarPdf","pdf"]])listen(id,"click",async()=>{
+  if(!st.receipt||$(id).disabled)return;const d=st.receipt,done=busy(id,"Preparando…");msg("receiptMsg");
+  try{const c=await receiptCanvas(d);const file=ext==="png"?await asBlob(c,"image/png"):await pdfFromCanvas(c);saveFile(file,`comprovante-${d.protocolo}.${ext}`);msg("receiptMsg","Arquivo preparado para download.","ok")}
+  catch{msg("receiptMsg","Não foi possível gerar o arquivo neste navegador.","error")}finally{done()}
+});
+
+const date=today();$("dataUso").value=date;$("dataUso").min=date;$("relInicio").value=date.slice(0,8)+"01";$("relFim").value=date;hours();
+try{$("profNome").value=localStorage.getItem("sgr.professor")||"";setToken(sessionStorage.getItem("sgr.sessao")||"")}catch{}
+load();
+</script>
+</body>
+</html>
