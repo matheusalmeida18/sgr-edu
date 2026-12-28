@@ -127,14 +127,14 @@ exports.handler = async (event) => {
       if (method === "POST") {
         const {
           protocolo, professor_id, professor_nome, professor_setor,
-          item_id, espaco_id, uso_data, turno, hora_inicio, hora_fim, destino, finalidade
+          espaco_id, uso_data, turno, hora_inicio, hora_fim, destino, finalidade
         } = body;
         const { rows } = await pool.query(
           `INSERT INTO sgr_reservas
            (protocolo, professor_id, professor_nome, professor_setor, espaco_id, uso_data, turno, hora_inicio, hora_fim, destino, finalidade, status)
            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'reservada')
            RETURNING *`,
-          [protocolo, professor_id || null, professor_nome, professor_setor || null, espaco_id || item_id || null, uso_data, turno, hora_inicio, hora_fim, destino, finalidade || null]
+          [protocolo, professor_id || null, professor_nome, professor_setor || null, espaco_id || null, uso_data, turno, hora_inicio, hora_fim, destino, finalidade || null]
         );
         return respond(201, rows);
       }
@@ -161,9 +161,9 @@ exports.handler = async (event) => {
     return respond(404, { error: `Rota não encontrada: ${method} /api/${rawPath}` });
   } catch (err) {
     console.error("Erro na Netlify Function:", err);
-if (err.code === "23503" && method === "DELETE") {
-   return respond(400, { error: "Este equipamento não pode ser excluído pois possui reservas vinculadas a ele. Desative-o em vez de excluir." });
- }
+    if (err.code === "23503" && method === "DELETE") {
+      return respond(400, { error: "Este equipamento não pode ser excluído pois possui reservas vinculadas a ele. Desative-o em vez de excluir." });
+    }
     return respond(500, { error: err.message || "Erro interno no servidor." });
   }
 };
