@@ -246,6 +246,25 @@ dialog::backdrop{background:rgba(15,23,42,.62);backdrop-filter:blur(3px)}
 
 @media(max-width:960px){.cols{grid-template-columns:1fr}}
 @media(max-width:640px){.grid,.grid-3{grid-template-columns:1fr}.page{padding:18px 14px 56px}.top{padding:9px 14px;gap:8px}.top .actions:last-child{margin-left:0}.card{padding:16px}.tabs{order:3;width:100%}}
+.badge-notificacao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background-color: #e53935;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.badge-notificacao.oculto {
+  display: none;
+}
 </style>
 </head>
 <body>
@@ -257,7 +276,7 @@ dialog::backdrop{background:rgba(15,23,42,.62);backdrop-filter:blur(3px)}
     </div>
     <nav class="tabs" aria-label="Navegação do site">
       <button class="tab" data-pview="reservar" aria-current="page">Reservar</button>
-      <button class="tab" data-pview="agenda">Quem está com o quê</button>
+      <button class="tab" data-pview="agenda">Quem está com o quê <span id="badge-agenda" class="badge-notificacao oculto">0</span></button>
       <button class="tab" data-pview="lab">Lab. Térreo</button>
       <button class="tab" data-pview="consulta">Comprovante</button>
     </nav>
@@ -458,7 +477,7 @@ dialog::backdrop{background:rgba(15,23,42,.62);backdrop-filter:blur(3px)}
       <div><strong>SGR-Edu</strong><small>Painel do setor</small></div>
     </div>
     <nav class="tabs" aria-label="Seções do painel">
-      <button class="tab" data-aview="reservas" aria-current="page">Reservas</button>
+      <button class="tab" data-aview="reservas" aria-current="page">Reservas <span id="badge-reservas" class="badge-notificacao oculto">0</span></button>
       <button class="tab" data-aview="itens">Equipamentos</button>
       <button class="tab" data-aview="professores">Professores</button>
       <button class="tab" data-aview="lab">Lab. Térreo</button>
@@ -1354,5 +1373,37 @@ load();
 ">
   Desenvolvido por <strong>Matheus Almeida</strong> © 2026
 </footer>
+<script>
+  function atualizarBadgesNotificacao() {
+    const total = (typeof st !== "undefined" && Array.isArray(st.bookings))
+      ? st.bookings.filter(r => eff(r) === "reservada").length
+      : 0;
+
+    ["badge-agenda", "badge-reservas"].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (total > 0) {
+        el.textContent = total > 99 ? "99+" : total;
+        el.classList.remove("oculto");
+      } else {
+        el.classList.add("oculto");
+      }
+    });
+  }
+
+  // Atualiza assim que os dados carregam e a cada 30 segundos em segundo plano
+  const _publicRenderOriginal = typeof publicRender === "function" ? publicRender : null;
+  if (_publicRenderOriginal) {
+    publicRender = function () {
+      _publicRenderOriginal();
+      atualizarBadgesNotificacao();
+    };
+  }
+
+  atualizarBadgesNotificacao();
+  setInterval(() => {
+    if (typeof load === "function" && !st.loading) load();
+  }, 30000);
+</script>
 </body>
 </html>
