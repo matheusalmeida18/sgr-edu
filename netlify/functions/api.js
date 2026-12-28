@@ -127,14 +127,14 @@ exports.handler = async (event) => {
       if (method === "POST") {
         const {
           protocolo, professor_id, professor_nome, professor_setor,
-          item_id, uso_data, turno, hora_inicio, hora_fim, destino, finalidade
+          item_id, espaco_id, uso_data, turno, hora_inicio, hora_fim, destino, finalidade
         } = body;
         const { rows } = await pool.query(
           `INSERT INTO sgr_reservas
-           (protocolo, professor_id, professor_nome, professor_setor, item_id, uso_data, turno, hora_inicio, hora_fim, destino, finalidade, status)
+           (protocolo, professor_id, professor_nome, professor_setor, espaco_id, uso_data, turno, hora_inicio, hora_fim, destino, finalidade, status)
            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'reservada')
            RETURNING *`,
-          [protocolo, professor_id || null, professor_nome, professor_setor || null, item_id, uso_data, turno, hora_inicio, hora_fim, destino, finalidade || null]
+          [protocolo, professor_id || null, professor_nome, professor_setor || null, espaco_id || item_id || null, uso_data, turno, hora_inicio, hora_fim, destino, finalidade || null]
         );
         return respond(201, rows);
       }
