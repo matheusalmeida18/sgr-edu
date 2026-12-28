@@ -161,9 +161,9 @@ exports.handler = async (event) => {
     return respond(404, { error: `Rota não encontrada: ${method} /api/${rawPath}` });
   } catch (err) {
     console.error("Erro na Netlify Function:", err);
-    if (err.code === "23503") {
-      return respond(400, { error: "Este equipamento não pode ser excluído pois possui reservas vinculadas a ele. Desative-o em vez de excluir." });
-    }
+if (err.code === "23503" && method === "DELETE") {
+   return respond(400, { error: "Este equipamento não pode ser excluído pois possui reservas vinculadas a ele. Desative-o em vez de excluir." });
+ }
     return respond(500, { error: err.message || "Erro interno no servidor." });
   }
 };
