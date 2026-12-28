@@ -41,10 +41,10 @@ exports.handler = async (event) => {
     // GET /api/dados
     if (resource === "dados" && method === "GET") {
       const [itens, professores, reservas, tipos] = await Promise.all([
-        pool.query("SELECT id, nome, tipo, descricao, patrimonio, status, imagem_url, created_at FROM sgr_itens ORDER BY nome ASC"),
-        pool.query("SELECT professor_id, nome, setor, ativo, created_at FROM sgr_professores ORDER BY nome ASC"),
-        pool.query("SELECT id, protocolo, professor_id, professor_nome, professor_setor, item_id, uso_data, turno, hora_inicio, hora_fim, destino, finalidade, status, retirada_em, devolucao_em, observacao_devolucao, created_at FROM sgr_reservas ORDER BY uso_data DESC, created_at DESC LIMIT 500"),
-        pool.query("SELECT nome, ordem FROM tipos_item ORDER BY ordem ASC")
+        pool.query("SELECT * FROM sgr_itens ORDER BY nome ASC"),
+        pool.query("SELECT * FROM sgr_professores ORDER BY nome ASC"),
+        pool.query("SELECT * FROM sgr_reservas ORDER BY created_at DESC LIMIT 500"),
+        pool.query("SELECT * FROM tipos_item ORDER BY ordem ASC")
       ]);
       return respond(200, {
         itens: itens.rows,
